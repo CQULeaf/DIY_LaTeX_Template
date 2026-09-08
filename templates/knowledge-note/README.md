@@ -35,10 +35,12 @@ latexmk -xelatex main.tex
 
 如果使用参考文献，请根据本地工具链情况运行 `biber` 或交给 `latexmk` 自动处理。
 
+编译前请确保已安装 **Noto Serif CJK SC**（常规与粗体）、**TeX Gyre Pagella**、**TeX Gyre Pagella Math**、**TeX Gyre Heros** 和 **Consolas**。Noto Serif CJK SC 是显式指定的系统字体，不随本模板附带；缺少字体时需先安装，再重新编译。
+
 ## 模板能力
 
-- 中文与英文混排。
-- Palatino 风格西文字体与数学字体。
+- 中文与英文混排，中文正文使用 Noto Serif CJK SC。
+- 西文使用 Palatino 风格的 TeX Gyre Pagella，数学使用配套的 TeX Gyre Pagella Math。
 - 三线表、伪代码、代码块。
 - 定义、假设、定理、例子、证明等彩色信息框。
 - 按章节拆分正文内容，便于长期维护。
@@ -47,7 +49,11 @@ latexmk -xelatex main.tex
 
 ### 字体选择
 
-![字体展示](assets/figures/fonts.png)
+字体设置集中在 [`config/styles.tex`](config/styles.tex)。中文正文选用 Noto Serif CJK SC，其宋体衬线与笔画对比和 Palatino 风格的西文、数学字体相协调；中文粗体使用该字体的真实 Bold 字重，斜体环境中的中文保持直立字形。西文无衬线字体为 TeX Gyre Heros，代码等宽字体为 Consolas。
+以下展示图均截取自当前模板编译生成的 [`main.pdf`](main.pdf)。
+![中文正文与粗体展示](assets/figures/fonts-chinese.png)
+
+![西文字体展示](assets/figures/fonts.png)
 
 ### 三线表
 
@@ -72,3 +78,5 @@ latexmk -xelatex main.tex
 | 证明 (Proof) | 推导、过程、逻辑链 | 灰色 |
 
 ![彩色信息框](assets/figures/colorfulframe.png)
+
+![例子信息框](assets/figures/colorfulframe-example.png)
