@@ -23,16 +23,16 @@
 
 \begin{lemma}{贝尔曼最优性}{}
 值函数 $V^*$ 是贝尔曼最优算子 $\mathcal{T}$ 的唯一不动点，即 $V^* = \mathcal{T} V^*$，其中
-\[
+\begin{equation}
 \mathcal{T} V(s) \coloneqq \max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s'} T(s' \mid s, a) V(s') \right].
-\]
+\end{equation}
 \end{lemma}
 
 \begin{theorem}{值迭代收敛性}{}
 值迭代算法生成的序列 $\{V_k\}$ 以指数速率收敛到 $V^*$，即
-\[
+\begin{equation}
 \| V_k - V^* \|_\infty \leq \frac{2 \gamma^k}{1 - \gamma} \| V_1 - V_0 \|_\infty.
-\]
+\end{equation}
 \end{theorem}
 
 \begin{proof}{}

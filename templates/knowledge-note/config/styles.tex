@@ -34,6 +34,10 @@
 ]
 \setmathfont{TeX Gyre Pagella Math}
 
+% 知识笔记以 section 作为章，公式编号随章重置。
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\arabic{section},\arabic{equation}}
+
 % 页眉页脚设置
 \pagestyle{fancy}
 \fancyhf{}
