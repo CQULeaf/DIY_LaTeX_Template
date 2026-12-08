@@ -42,6 +42,12 @@ latexmk -xelatex main.tex
 
 若只用于课程论文或普通报告，可在 `main.tex` 中按需删去英文封面、英文摘要、附录、致谢和原创性声明等模块。
 
+## 字体配置
+
+西文正文使用 **TeX Gyre Termes**，无衬线文字使用 **TeX Gyre Heros**，等宽文字使用 **TeX Gyre Cursor**，均在 `config/packages.tex` 中配置。英文封面继承这套配置。中文字体由 CTeX 的平台字体集选择，Linux 上通常使用 Fandol。
+
+原模板使用 Times New Roman、Arial 和 Courier New。替换字体会影响字形、字宽与换行，正式提交前应核对学校的字体要求和编译结果。以下效果图保留原版快照，当前字体效果以重新编译的 PDF 为准。
+
 ## 模板能力
 
 - 正式论文工程结构：封面、摘要、目录、正文、参考文献、附录、致谢与声明分文件维护。
