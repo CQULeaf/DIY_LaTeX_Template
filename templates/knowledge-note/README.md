@@ -35,7 +35,7 @@ latexmk -xelatex main.tex
 
 如果使用参考文献，请根据本地工具链情况运行 `biber` 或交给 `latexmk` 自动处理。
 
-编译前请确保已安装 **Noto Serif CJK SC**（常规与粗体）、**TeX Gyre Pagella**、**TeX Gyre Pagella Math**、**TeX Gyre Heros** 和 **Consolas**。Noto Serif CJK SC 是显式指定的系统字体，不随本模板附带；缺少字体时需先安装，再重新编译。
+编译前请确保已安装 **Noto Serif CJK SC**（常规与粗体）、**TeX Gyre Pagella**、**TeX Gyre Pagella Math**、**TeX Gyre Heros** 和 **DejaVu Sans Mono**。Noto Serif CJK SC 是显式指定的系统字体，不随本模板附带；缺少字体时需先安装，再重新编译。
 
 ## 模板能力
 
@@ -49,8 +49,8 @@ latexmk -xelatex main.tex
 
 ### 字体选择
 
-字体设置集中在 [`config/styles.tex`](config/styles.tex)。中文正文选用 Noto Serif CJK SC，其宋体衬线与笔画对比和 Palatino 风格的西文、数学字体相协调；中文粗体使用该字体的真实 Bold 字重，斜体环境中的中文保持直立字形。西文无衬线字体为 TeX Gyre Heros，代码等宽字体为 Consolas。
-以下展示图均截取自当前模板编译生成的 [`main.pdf`](main.pdf)。
+字体设置集中在 [`config/styles.tex`](config/styles.tex)。中文正文选用 Noto Serif CJK SC，其宋体衬线与笔画对比和 Palatino 风格的西文、数学字体相协调；中文粗体使用该字体的真实 Bold 字重，斜体环境中的中文保持直立字形。西文无衬线字体为 TeX Gyre Heros，代码等宽字体为 DejaVu Sans Mono。
+以下展示图保留原版字体快照。当前字体配置的实际效果请以重新编译的 PDF 为准。
 ![中文正文与粗体展示](assets/figures/fonts-chinese.png)
 
 ![西文字体展示](assets/figures/fonts.png)
