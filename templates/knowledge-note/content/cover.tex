@@ -31,5 +31,10 @@
 \newpage
 
 % 目录
-\tableofcontents
+\begingroup
+    \linespread{1.38}\selectfont
+    \setlength{\cftbeforesecskip}{0.80em}
+    \renewcommand{\contentsname}{\texorpdfstring{\makebox[\linewidth][c]{目\hspace{1em}录}}{目录}}
+    \tableofcontents
+\endgroup
 \newpage
