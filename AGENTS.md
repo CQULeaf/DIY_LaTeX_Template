@@ -1,24 +1,16 @@
-# 仓库指南
+# LaTeX 模板仓库
 
-这是个人 LaTeX 笔记模板。保留现有排版与示例风格，按用户请求修改，不将模板维护扩展为整篇内容重写。
+仓库根目录负责集合说明和导航。先在 `templates/` 中定位目标模板。各模板独立维护，以下路径相对于所选模板，具体入口和依赖以本地源码为准。保留现有版式、示例风格与许可证，修改范围限于本次任务。
 
-## 按任务读取
+## 按任务选入口
 
-- 文档入口与章节顺序：`main.tex`。
-- 宏包与参考文献设置：`config/packages.tex`、`bib/references.bib`。
-- 字体、页面与代码排版：`config/styles.tex`。
-- 自定义命令与环境：`config/macros.tex` 及使用它们的示例。
-- 正文或封面：`content/` 中的目标文件及直接引用的资源。
-- 使用说明或展示图：`README.md` 和 `assets/figures/`。
-
-只读取当前修改需要的文件。文档事实以实际 TeX 配置为准，说明与实现不一致时先核实。
+- [知识笔记](templates/knowledge-note/main.tex)从 `main.tex` 进入。宏包、样式和自定义命令分别在 `config/packages.tex`、`config/styles.tex`、`config/macros.tex`。文献使用 `biblatex` 和 `bib/references.bib`。
+- [论文报告](templates/thesis-report/main.tex)的文档类和宏包在 `config/packages.tex`，样式在 `config/styles.tex`。参考文献由 `content/references.tex` 中的 `thebibliography` 排版。
+- [日常汇报](templates/daily-presentation/main.tex)的幻灯片在 `main.tex`，主题在 `collegeBeamer.sty`。改主题时检查引用的 `src/` 素材。
+- 笔记和报告的正文、封面按 `main.tex` 的引用查找 `content/` 下的目标文件。模板说明与展示图看该模板的 `README.md` 和 `assets/figures/`。
 
 ## 验证与边界
 
-仅修改说明或协作指令时检查 diff、链接和 `git diff --check`，无需编译。修改 TeX、字体或引用时，使用现有可用的 XeLaTeX 或 LuaLaTeX 工具链；本模板使用 `fontspec`、`unicode-math` 和 `biblatex`，涉及文献时需检查 Biber 处理与未解析引用。
-
-验证输出放到独立临时目录或已忽略的 `out/`，避免覆盖已跟踪的 `main.pdf`。排版改动检查受影响页面；公共宏或字体变化再扩大到代表性章节。相关检查通过后结束，除非出现新修改或具体问题。
-
-本机缺少字体、宏包或编译器时报告具体缺项，继续可完成的静态检查；不擅自更改系统字体、全局 TeX 环境或用替代字体掩盖缺项。编译失败不能宣称 PDF 已验证。
-
-用户请求范围内的源文件编辑与临时编译可直接完成；发布、提交、推送、替换正式 PDF 和系统环境变更需在用户授权范围内进行。保留已有参考文献、图片和正式产物。
+- 只改说明或协作指令时检查 diff、链接与 `git diff --check`。改 TeX、样式、字体或引用时，在对应模板目录用 `latexmk -xelatex -outdir=out main.tex` 或模板支持的工具链验证。输出放在已忽略的 `out/` 或独立临时目录，保护已跟踪的 `main.pdf`。
+- 检查受影响页面，公共宏或字体改动再覆盖代表性章节。文献改动检查未解析引用，知识笔记另查 Biber 处理结果。缺字体、宏包或编译器时列明缺项，继续可做的静态检查，勿用替代字体掩盖问题或将编译失败标为已验证。
+- 任务内的源文件编辑和临时编译可直接完成。保留已有文献、图片和正式产物。发布、提交、推送、替换正式 PDF、修改系统字体或全局 TeX 环境须在用户授权范围内。
